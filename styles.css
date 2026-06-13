@@ -1,0 +1,281 @@
+:root {
+	--bg: #f4efe7;
+	--surface: #ffffff;
+	--text: #1f1a16;
+	--text-soft: #594f46;
+	--primary: #0f7f72;
+	--primary-strong: #0a5d53;
+	--line: #ddd1c4;
+	--shadow: 0 14px 30px rgba(31, 26, 22, 0.12);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	font-family: "DM Sans", sans-serif;
+	color: var(--text);
+	background:
+		radial-gradient(circle at 8% 12%, #f2d8ba 0%, transparent 24%),
+		radial-gradient(circle at 92% 8%, #c9ece8 0%, transparent 22%),
+		var(--bg);
+	line-height: 1.6;
+}
+
+img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+a {
+	color: var(--primary-strong);
+	text-underline-offset: 0.2rem;
+}
+
+a:focus-visible,
+a:focus-visible {
+	outline: 3px solid var(--primary);
+	outline-offset: 3px;
+}
+
+.container {
+	width: min(1120px, 92vw);
+	margin: 0 auto;
+}
+
+.skip-link {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+	z-index: 1000;
+	background: #000;
+	color: #fff;
+	padding: 0.75rem 1rem;
+	text-decoration: none;
+}
+
+.skip-link:focus {
+	left: 1rem;
+	top: 1rem;
+}
+
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+.main-nav {
+	background: rgba(255, 255, 255, 0.9);
+	border-bottom: 1px solid var(--line);
+	backdrop-filter: blur(5px);
+}
+
+.nav-container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	min-height: 72px;
+}
+
+.brand {
+	font-family: "DM Sans", sans-serif;
+	font-size: 1.3rem;
+	font-weight: 700;
+	color: var(--text);
+	text-decoration: none;
+}
+
+.nav-list {
+	list-style: none;
+	display: flex;
+	gap: 1.1rem;
+	margin: 0;
+	padding: 0;
+}
+
+.nav-list a {
+	text-decoration: none;
+	color: var(--text);
+	font-weight: 500;
+}
+
+.page-section {
+	min-height: 100vh;
+	padding: 6.5rem 0 3rem;
+	display: flex;
+	align-items: center;
+}
+
+.section-layout {
+	display: grid;
+	grid-template-columns: 1.1fr 0.9fr;
+	gap: 2rem;
+	align-items: center;
+}
+
+.section-tag {
+	margin: 0;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: var(--primary-strong);
+}
+
+h1,
+h2,
+h3 {
+	font-family: "DM Sans", sans-serif;
+	line-height: 1.15;
+}
+
+h1 {
+	font-size: clamp(2.2rem, 5vw, 4.1rem);
+	margin: 0.5rem 0 1rem;
+}
+
+h2 {
+	font-size: clamp(1.8rem, 3vw, 2.7rem);
+	margin: 0.5rem 0 1rem;
+}
+
+.hero-content p,
+.page-section p,
+.page-section li {
+	color: var(--text-soft);
+}
+
+.primary-link {
+	display: inline-block;
+	margin-top: 1rem;
+	background: var(--primary);
+	color: #ffffff;
+	text-decoration: none;
+	font-weight: 700;
+	padding: 0.8rem 1.1rem;
+	border-radius: 999px;
+}
+
+.primary-link:hover {
+	background: var(--primary-strong);
+}
+
+.hero-media img {
+	border-radius: 1rem;
+	box-shadow: var(--shadow);
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+#sobre-mi,
+#trayectoria,
+#proximas-presentaciones {
+	content-visibility: auto;
+	contain-intrinsic-size: 1px 1000px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+.highlight-card,
+.timeline-card,
+.event-card {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 1rem;
+	box-shadow: var(--shadow);
+}
+
+.highlight-card {
+	padding: 1.2rem;
+}
+
+.highlight-card h3 {
+	margin-top: 0;
+}
+
+.timeline-grid,
+.events-grid {
+	margin-top: 1.4rem;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.timeline-card,
+.event-card {
+	padding: 1rem;
+}
+
+.timeline-card h3,
+.event-card h3 {
+	margin-top: 0;
+}
+
+.site-footer {
+	background: #ffffff;
+	border-top: 1px solid var(--line);
+	padding: 1.4rem 0;
+}
+
+.footer-content {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.footer-content p {
+	margin: 0;
+}
+
+@media (max-width: 960px) {
+	.section-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.timeline-grid,
+	.events-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 700px) {
+	.nav-container {
+		flex-direction: column;
+		justify-content: center;
+		padding: 0.7rem 0;
+	}
+
+	.nav-list {
+		flex-wrap: wrap;
+		justify-content: center;
+		row-gap: 0.35rem;
+	}
+
+	.page-section {
+		min-height: 100vh;
+		padding-top: 7.5rem;
+	}
+
+	.timeline-grid,
+	.events-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.footer-content {
+		flex-direction: column;
+	}
+}
